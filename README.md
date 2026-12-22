@@ -12,3 +12,26 @@ All metaphor annotations, including zero-shot annotations, were generated using 
 For non-metaphorical replacement, based on the tenor and sentence context, large language models were used to generate specific words to replace the masked portions. Five models were employed; any model can be substituted, and multiple runs can generate several candidate words for insertion and annotation.
 
 Finally, a nominal metaphor identification component is provided to determine whether each instance is a nominal metaphor. Multiple models should be used, and additional verification is required for cases where model outputs differ.
+
+## Environment variables
+
+`fill.py` reads the DashScope credential from an environment variable; do not put a real API key in source files or commit it to Git.
+
+PowerShell:
+
+```powershell
+$env:DASHSCOPE_API_KEY = "your-new-key"
+# Optional; the default is the DashScope compatible-mode endpoint
+$env:DASHSCOPE_BASE_URL = "https://dashscope.aliyuncs.com/compatible-mode/v1"
+python fill.py
+```
+
+Bash/macOS:
+
+```bash
+export DASHSCOPE_API_KEY="your-new-key"
+export DASHSCOPE_BASE_URL="https://dashscope.aliyuncs.com/compatible-mode/v1"
+python fill.py
+```
+
+Keep local `.env` files out of Git; this repository's `.gitignore` ignores `.env` and `.env.*`.

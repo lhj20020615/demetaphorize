@@ -1,11 +1,15 @@
+import os
 import pandas as pd
 import time
 from openai import OpenAI
 
 # ================= 配置 =================
 client = OpenAI(
-    api_key="",
-    base_url="",
+    api_key=os.environ["DASHSCOPE_API_KEY"],
+    base_url=os.getenv(
+        "DASHSCOPE_BASE_URL",
+        "https://dashscope.aliyuncs.com/compatible-mode/v1",
+    ),
 )
 
 input_path = r"C:\Users\lhj20200615\PycharmProjects\biaozhu\allen1_target_domain_tenor_filtered_masked.tsv"
