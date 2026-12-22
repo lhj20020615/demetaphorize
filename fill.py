@@ -4,8 +4,8 @@ from openai import OpenAI
 
 # ================= 配置 =================
 client = OpenAI(
-    api_key="***REMOVED***",
-    base_url="https://dashscope.aliyuncs.com/compatible-mode/v1",
+    api_key="",
+    base_url="",
 )
 
 input_path = r"C:\Users\lhj20200615\PycharmProjects\biaozhu\allen1_target_domain_tenor_filtered_masked.tsv"
